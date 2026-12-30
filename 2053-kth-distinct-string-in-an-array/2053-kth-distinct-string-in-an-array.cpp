@@ -1,31 +1,21 @@
 class Solution {
 public:
     string kthDistinct(vector<string>& arr, int k) {
-        map<string, int> mp;
+        unordered_map<string, int> mp;
 
-        for (int i = 0; i < arr.size(); i++) {
-            mp[arr[i]]++;
+        for (string& s : arr) {
+            mp[s]++;
         }
 
-        set<string> res;
+        for (string& s : arr) {
+            if (mp[s] == 1) {
+                k--;
 
-        for (auto [m, v] : mp) {
-            if (v == 1) {
-                res.insert(m);
+                if (k == 0)
+                    return s;
             }
         }
 
-        vector<string> order;
-
-        for (string s : arr) {
-            if (res.find(s) != res.end()) {
-                order.push_back(s);
-            }
-        }
-
-        if (res.size() < k)
-            return "";
-
-        return order[k - 1];
+        return "";
     }
 };
